@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dashboard · Global GK GS Super Admin</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="auth-checking">
+
+  <div class="auth-gate">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Verifying Super Admin access…</p>
+  </div>
+
+  <div class="app-shell">
+
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="page" id="page">
+
+        <!-- Page heading + filters -->
+        <section class="page-head">
+          <div>
+            <h2 class="page-title">Dashboard</h2>
+            <p class="page-subtitle">Live figures read from Firebase Realtime Database · <span id="rangeLabel">Last 7 days</span></p>
+          </div>
+          <div class="page-actions">
+            <label class="field-inline" for="rangeSelect">
+              <span>Range</span>
+              <select id="rangeSelect" class="select">
+                <option value="today">Today</option>
+                <option value="yesterday">Yesterday</option>
+                <option value="last7" selected>Last 7 days</option>
+                <option value="last30">Last 30 days</option>
+                <option value="thismonth">This month</option>
+                <option value="custom">Custom range</option>
+              </select>
+            </label>
+            <div class="custom-range" id="customRange" hidden>
+              <input type="date" id="customStart" class="input" aria-label="Start date">
+              <span>to</span>
+              <input type="date" id="customEnd" class="input" aria-label="End date">
+              <button type="button" class="btn btn-primary btn-sm" id="applyCustom">Apply</button>
+            </div>
+            <button type="button" class="btn btn-outline" id="refreshBtn">Refresh</button>
+            <button type="button" class="btn btn-outline" id="exportBtn">Export CSV</button>
+          </div>
+        </section>
+
+        <div id="dataWarning" class="alert alert-warning" hidden></div>
+
+        <!-- Users -->
+        <section aria-labelledby="secUsers">
+          <h3 class="section-title" id="secUsers">Users</h3>
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-icon" data-icon="users"></div>
+              <div class="kpi-body">
+                <p class="kpi-label">Total registered users</p>
+                <p class="kpi-value is-loading" id="kpiTotalUsers">—</p>
+                <p class="kpi-sub" id="subTotalUsers">nodes/users</p>
+              </div>
+            </article>
+            <article class="kpi-card tone-green">
+              <div class="kpi-icon" data-icon="user-check"></div>
+              <div class="kpi-body">
+                <p class="kpi-label">Active users</p>
+                <p class="kpi-value is-loading" id="kpiActiveUsers">—</p>
+                <p class="kpi-sub">not blocked</p>
+              </div>
+            </article>
+            <article class="kpi-card tone-red">
+              <div class="kpi-icon" data-icon="user-x"></div>
+              <div class="kpi-body">
+                <p class="kpi-label">Blocked users</p>
+                <p class="kpi-value is-loading" id="kpiBlockedUsers">—</p>
+                <p class="kpi-sub">account_status blocked</p>
+              </div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-icon" data-icon="plus-circle"></div>
+              <div class="kpi-body">
+                <p class="kpi-label">New users today</p>
+                <p class="kpi-value is-loading" id="kpiNewToday">—</p>
+                <p class="kpi-sub">since 00:00</p>
+              </div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-icon" data-icon="calendar"></div>
+              <div class="kpi-body">
+                <p class="kpi-label">New users this month</p>
+                <p class="kpi-value is-loading" id="kpiNewMonth">—</p>
+                <p class="kpi-sub">since the 1st</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Quizzes -->
+        <section aria-labelledby="secQuizzes">
+          <h3 class="section-title" id="secQuizzes">Quizzes</h3>
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <div class="kpi-icon" data-icon="clipboard-list"></div>
+              <div class="kpi-body">
+                <p class="kpi-label">Total quizzes</p>
+                <p class="kpi-value is-loading" id="kpiTotalQuizzes">—</p>
+                <p class="kpi-sub">quiz_catalog</p>
+              </div>
+            </article>
+            <article class="kpi-card tone-green">
+              <div class="kpi-icon" data-icon="check-circle"></div>
+              <div class="kpi-body">
+                <p class="kpi-label">Published quizzes</p>
+                <p class="kpi-value is-loading" id="kpiPublishedQuizzes">—</p>
+                <p class="kpi-sub">status approved / published</p>
+              </div>
+            </article>
+            <article class="kpi-card tone-slate">
+              <div class="kpi-icon" data-icon="file-text"></div>
+              <div class="kpi-body">
+                <p class="kpi-label">Draft quizzes</p>
+                <p class="kpi-value is-loading" id="kpiDraftQuizzes">—</p>
+                <p class="kpi-sub">status draft</p>
+              </div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-icon" data-icon="activity"></div>
+              <div class="kpi-body">
+                <p class="kpi-label">Total quiz attempts</p>
+                <p class="kpi-value is-loading" id="kpiAttempts">—</p>
+                <p class="kpi-sub" id="subAttempts">quiz_attempts</p>
+              </div>
+            </article>
+            <article class="kpi-card tone-green">
+              <div class="kpi-icon" data-icon="check-circle"></div>
+              <div class="kpi-body">
+                <p class="kpi-label">Total quiz completions</p>
+                <p class="kpi-value is-loading" id="kpiCompletions">—</p>
+                <p class="kpi-sub" id="subCompletions">completed = true</p>
+              </div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-icon" data-icon="eye"></div>
+              <div class="kpi-body">
+                <p class="kpi-label">Total quiz views</p>
+                <p class="kpi-value is-loading" id="kpiViews">—</p>
+                <p class="kpi-sub">quiz_stats.total_views</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Finance and growth -->
+        <section aria-labelledby="secFinance">
+          <h3 class="section-title" id="secFinance">Finance &amp; growth</h3>
+          <div class="kpi-grid">
+            <article class="kpi-card tone-orange">
+              <div class="kpi-icon" data-icon="coins"></div>
+              <div class="kpi-body">
+                <p class="kpi-label">Total wallet coins</p>
+                <p class="kpi-value is-loading" id="kpiWalletCoins">—</p>
+                <p class="kpi-sub" id="subWalletCoins">wallet_summary</p>
+              </div>
+            </article>
+            <article class="kpi-card">
+              <div class="kpi-icon" data-icon="gift"></div>
+              <div class="kpi-body">
+                <p class="kpi-label">Total referrals</p>
+                <p class="kpi-value is-loading" id="kpiReferrals">—</p>
+                <p class="kpi-sub" id="subReferrals">referral_list</p>
+              </div>
+            </article>
+            <article class="kpi-card tone-orange">
+              <div class="kpi-icon" data-icon="credit-card"></div>
+              <div class="kpi-body">
+                <p class="kpi-label">Pending payment requests</p>
+                <p class="kpi-value is-loading" id="kpiPendingPayments">—</p>
+                <p class="kpi-sub" id="subPendingPayments">sponsorship/payments</p>
+              </div>
+            </article>
+            <article class="kpi-card tone-orange">
+              <div class="kpi-icon" data-icon="megaphone"></div>
+              <div class="kpi-body">
+                <p class="kpi-label">Pending advertiser campaigns</p>
+                <p class="kpi-value is-loading" id="kpiPendingCampaigns">—</p>
+                <p class="kpi-sub" id="subPendingCampaigns">sponsorship/campaigns</p>
+              </div>
+            </article>
+            <article class="kpi-card tone-green">
+              <div class="kpi-icon" data-icon="megaphone"></div>
+              <div class="kpi-body">
+                <p class="kpi-label">Active advertisements</p>
+                <p class="kpi-value is-loading" id="kpiActiveAds">—</p>
+                <p class="kpi-sub">campaign status active</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Charts -->
+        <section aria-labelledby="secCharts">
+          <h3 class="section-title" id="secCharts">Trends</h3>
+          <div class="chart-grid">
+
+            <article class="card">
+              <div class="card-head"><h4>User registration growth</h4><span class="card-note" id="noteRegistrations"></span></div>
+              <div class="chart-box" id="chartRegistrations"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head"><h4>Daily quiz attempts</h4><span class="card-note" id="noteAttempts"></span></div>
+              <div class="chart-box" id="chartAttempts"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head"><h4>Quiz completion trend</h4><span class="card-note" id="noteCompletions"></span></div>
+              <div class="chart-box" id="chartCompletions"></div>
+              <div id="legendCompletions"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head"><h4>Wallet transaction trend</h4><span class="card-note" id="noteWalletTx"></span></div>
+              <div class="chart-box" id="chartWalletTx"></div>
+              <div id="legendWalletTx"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head"><h4>Popular subjects</h4><span class="card-note">by quiz attempts</span></div>
+              <div class="chart-box" id="chartSubjects"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head"><h4>Popular quizzes</h4><span class="card-note">by quiz attempts</span></div>
+              <div class="chart-box" id="chartQuizzes"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head"><h4>Revenue trend</h4><span class="card-note">actual financial records only</span></div>
+              <div class="chart-box" id="chartRevenue"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head"><h4>Campaign performance</h4><span class="card-note">sponsorship/campaigns</span></div>
+              <div class="chart-box" id="chartCampaigns"></div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- Recent activity + system status -->
+        <section class="two-col">
+
+          <article class="card">
+            <div class="card-head"><h4>Recent quiz attempts</h4><span class="card-note">latest 8</span></div>
+            <div class="table-wrap" id="recentWrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Quiz</th>
+                    <th>When</th>
+                    <th>Status</th>
+                    <th>Attempted</th>
+                  </tr>
+                </thead>
+                <tbody id="recentBody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-head"><h4>System status</h4><span class="card-note" id="noteGenerated"></span></div>
+            <dl class="status-list" id="systemStatus"></dl>
+            <div class="quick-actions">
+              <a class="btn btn-outline btn-sm" target="_blank" rel="noopener"
+                 href="https://console.firebase.google.com/project/app-store-b5d17/database/app-store-b5d17-default-rtdb/data">Realtime Database</a>
+              <a class="btn btn-outline btn-sm" target="_blank" rel="noopener"
+                 href="https://console.firebase.google.com/project/app-store-b5d17/authentication/users">Auth users</a>
+            </div>
+          </article>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Firebase Compat SDK 10.14.1 -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/utilities.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/auth-guard.js"></script>
+  <script src="assets/js/admin-layout.js"></script>
+  <script src="assets/js/database-service.js"></script>
+
+  <script>
+    /* =====================================================================
+       dashboard.html — page controller
+       ===================================================================== */
+    (function () {
+      'use strict';
+
+      var state = { rangeKey: 'last7', customStart: '', customEnd: '', data: null };
+
+      function el(id) { return document.getElementById(id); }
+
+      function setKpi(id, value, sub) {
+        var v = el(id);
+        if (v) {
+          v.classList.remove('is-loading');
+          v.textContent = value;
+        }
+        if (sub !== undefined) {
+          var s = el(id.replace('kpi', 'sub'));
+          if (s) s.textContent = sub;
+        }
+      }
+
+      function paintIcons() {
+        Utils.qsa('[data-icon]').forEach(function (node) {
+          node.innerHTML = AdminLayout.icon(node.getAttribute('data-icon'));
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        GKGSAuth.ready.then(function () {
+          AdminLayout.init({
+            title: 'Dashboard',
+            subtitle: 'Global GK GS · live data from Firebase Realtime Database',
+            active: 'dashboard'
+          });
+          paintIcons();
+          bindControls();
+          load(false);
+        });
+      });
+
+      function bindControls() {
+        el('rangeSelect').addEventListener('change', function () {
+          state.rangeKey = this.value;
+          el('customRange').hidden = state.rangeKey !== 'custom';
+          if (state.rangeKey !== 'custom') load(false);
+        });
+
+        el('applyCustom').addEventListener('click', function () {
+          state.customStart = el('customStart').value;
+          state.customEnd = el('customEnd').value;
+          if (!state.customStart || !state.customEnd) {
+            Notify.warning('Pick both a start date and an end date.');
+            return;
+          }
+          load(false);
+        });
+
+        el('refreshBtn').addEventListener('click', function () { load(true); });
+        el('exportBtn').addEventListener('click', exportCsv);
+      }
+
+      function setLoading(loading) {
+        Utils.qsa('.kpi-value').forEach(function (node) {
+          if (loading) node.classList.add('is-loading');
+        });
+        el('refreshBtn').disabled = loading;
+      }
+
+      function load(showToast) {
+        var range = Utils.getRange(state.rangeKey, state.customStart, state.customEnd);
+        el('rangeLabel').textContent = range.label + ' · ' + Utils.fmtDate(range.start) + ' → ' + Utils.fmtDate(range.end);
+        setLoading(true);
+
+        GKGSDB.loadDashboard(range).then(function (data) {
+          state.data = data;
+          render(data);
+          if (showToast) Notify.success('Dashboard refreshed');
+        }).catch(function (error) {
+          Notify.error('Could not load dashboard data: ' + GKGSDB.describeError(error));
+        }).then(function () {
+          setLoading(false);
+        });
+      }
+
+      /* ---------------- render ---------------- */
+
+      function render(data) {
+        renderWarnings(data);
+        renderKpis(data);
+        renderCharts(data);
+        renderRecent(data);
+        renderSystem(data);
+      }
+
+      function renderWarnings(data) {
+        var box = el('dataWarning');
+        if (!data.errors.length) {
+          box.hidden = true;
+          return;
+        }
+        box.hidden = false;
+        box.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>' +
+          '<span><strong>Some data could not be read.</strong> ' +
+          Utils.escapeHtml(data.errors.map(function (e) { return e.node + ' — ' + e.message; }).join(' · ')) +
+          '</span>';
+      }
+
+      function renderKpis(data) {
+        var u = data.users, q = data.quizzes, a = data.attempts, w = data.wallet;
+
+        setKpi('kpiTotalUsers', Utils.formatNumber(u.total));
+        setKpi('kpiActiveUsers', Utils.formatNumber(u.active));
+        setKpi('kpiBlockedUsers', Utils.formatNumber(u.blocked));
+        setKpi('kpiNewToday', Utils.formatNumber(u.newToday));
+        setKpi('kpiNewMonth', Utils.formatNumber(u.newThisMonth));
+
+        setKpi('kpiTotalQuizzes', Utils.formatNumber(q.total));
+        setKpi('kpiPublishedQuizzes', Utils.formatNumber(q.published));
+        setKpi('kpiDraftQuizzes', Utils.formatNumber(q.draft));
+        setKpi('kpiAttempts', Utils.formatNumber(a.total), Utils.formatNumber(a.inRange) + ' in selected range');
+        setKpi('kpiCompletions', Utils.formatNumber(a.completions), Utils.formatNumber(a.completionsInRange) + ' in selected range');
+        setKpi('kpiViews', Utils.formatNumber(data.views.total));
+
+        setKpi('kpiWalletCoins', Utils.formatNumber(w.totalCoins),
+          w.wallets === 0
+            ? 'no wallet records'
+            : 'deposit ' + Utils.formatNumber(w.deposit) + ' · winning ' + Utils.formatNumber(w.winning) + ' · bonus ' + Utils.formatNumber(w.bonus));
+
+        setKpi('kpiReferrals',
+          data.referrals.available ? Utils.formatNumber(data.referrals.total) : '—',
+          data.referrals.available
+            ? Utils.formatNumber(data.referrals.referrers) + ' referrers'
+            : 'nodes/referral_list not found');
+
+        setKpi('kpiPendingPayments', Utils.formatNumber(data.payments.pending),
+          Utils.formatNumber(data.payments.total) + ' payment records');
+
+        setKpi('kpiPendingCampaigns', Utils.formatNumber(data.campaigns.pending),
+          Utils.formatNumber(data.campaigns.total) + ' campaigns');
+
+        setKpi('kpiActiveAds', Utils.formatNumber(data.campaigns.active));
+      }
+
+      function renderCharts(data) {
+        var labels = data.dayLabels;
+
+        /* registration growth */
+        el('chartRegistrations').innerHTML = Charts.line({
+          labels: labels,
+          series: [{ name: 'New users', color: Charts.PALETTE[0], values: data.users.registrationSeries, fill: true }],
+          ariaLabel: 'New user registrations per day'
+        });
+        el('noteRegistrations').textContent = Utils.formatNumber(data.users.newInRange) + ' new in range';
+
+        /* daily attempts */
+        el('chartAttempts').innerHTML = Charts.bar({
+          labels: labels,
+          series: [{ name: 'Attempts', color: Charts.PALETTE[0], values: data.attempts.attemptSeries }],
+          ariaLabel: 'Daily quiz attempts'
+        });
+        el('noteAttempts').textContent = Utils.formatNumber(data.attempts.inRange) + ' in range';
+
+        /* completion trend */
+        var completionSeries = [
+          { name: 'Attempts', color: Charts.PALETTE[0], values: data.attempts.attemptSeries },
+          { name: 'Completed', color: Charts.PALETTE[1], values: data.attempts.completionSeries }
+        ];
+        el('chartCompletions').innerHTML = Charts.line({ labels: labels, series: completionSeries, ariaLabel: 'Quiz attempts vs completions per day' });
+        el('legendCompletions').innerHTML = Charts.legend(completionSeries);
+        el('noteCompletions').textContent = Utils.formatNumber(data.attempts.completionsInRange) + ' completed in range';
+
+        /* wallet transactions */
+        var walletSeries = [
+          { name: 'Coins credited', color: Charts.PALETTE[1], values: data.transactions.creditSeries },
+          { name: 'Coins debited', color: Charts.PALETTE[4], values: data.transactions.debitSeries }
+        ];
+        el('chartWalletTx').innerHTML = Charts.bar({ labels: labels, series: walletSeries, ariaLabel: 'Coins credited and debited per day' });
+        el('legendWalletTx').innerHTML = Charts.legend(walletSeries);
+        el('noteWalletTx').textContent = Utils.formatNumber(data.transactions.inRange) + ' transactions in range';
+
+        /* popular subjects / quizzes */
+        el('chartSubjects').innerHTML = data.popularSubjects.length
+          ? Charts.hbar(data.popularSubjects)
+          : Charts.empty('Popular subjects appear once users attempt quizzes.', 'No quiz attempts yet');
+
+        el('chartQuizzes').innerHTML = data.popularQuizzes.length
+          ? Charts.hbar(data.popularQuizzes)
+          : Charts.empty('Popular quizzes appear once users attempt quizzes.', 'No quiz attempts yet');
+
+        /* revenue — only from real financial records */
+        el('chartRevenue').innerHTML = Charts.empty(
+          'No payment or revenue records exist in the database yet. This chart fills in when payment records are added (Phase 4).',
+          'No financial records'
+        );
+
+        /* campaign performance */
+        el('chartCampaigns').innerHTML = data.campaigns.total === 0
+          ? Charts.empty('No advertiser campaigns exist yet (nodes/sponsorship/campaigns).', 'No campaigns')
+          : Charts.hbar(data.campaigns.byName);
+      }
+
+      function renderRecent(data) {
+        var body = el('recentBody');
+        var rows = data.recentAttempts;
+
+        if (!rows.length) {
+          el('recentWrap').innerHTML = Charts.empty('Quiz attempts from users will appear here.', 'No attempts yet');
+          return;
+        }
+
+        body.innerHTML = rows.map(function (r) {
+          var badge = r.completed
+            ? '<span class="badge badge-success">Completed</span>'
+            : '<span class="badge badge-warning">In progress</span>';
+          return '<tr>' +
+            '<td class="cell-strong">' + Utils.escapeHtml(r.userName) + '</td>' +
+            '<td>' + Utils.escapeHtml(r.quizTitle) + '</td>' +
+            '<td title="' + Utils.escapeHtml(Utils.fmtDateTime(r.createdAt)) + '">' + Utils.escapeHtml(Utils.timeAgo(r.createdAt)) + '</td>' +
+            '<td>' + badge + '</td>' +
+            '<td class="num">' + Utils.formatNumber(r.attemptedQ) + ' / ' + Utils.formatNumber(r.totalQ) + '</td>' +
+            '</tr>';
+        }).join('');
+      }
+
+      function renderSystem(data) {
+        var s = data.system;
+        var rows = [
+          ['App name', s.appName],
+          ['Maintenance mode', s.maintenanceMode ? 'ON' : 'Off'],
+          ['App version', s.versionName],
+          ['Minimum supported version', s.minimumVersion === null ? '—' : String(s.minimumVersion)],
+          ['Force update', s.forceUpdate ? 'Yes' : 'No'],
+          ['Admin accounts', Utils.formatNumber(s.adminCount)],
+          ['Support email', s.supportEmail]
+        ];
+
+        el('systemStatus').innerHTML = rows.map(function (r) {
+          return '<div class="status-row"><dt>' + Utils.escapeHtml(r[0]) + '</dt><dd>' + Utils.escapeHtml(r[1]) + '</dd></div>';
+        }).join('');
+
+        el('noteGenerated').textContent = 'updated ' + Utils.fmtDateTime(data.generatedAt);
+      }
+
+      /* ---------------- CSV export ---------------- */
+
+      function exportCsv() {
+        var d = state.data;
+        if (!d) {
+          Notify.warning('Data is still loading.');
+          return;
+        }
+
+        var rows = [
+          ['Global GK GS — dashboard snapshot'],
+          ['Range', d.range.label, Utils.fmtDateTime(d.range.start), 'to', Utils.fmtDateTime(d.range.end)],
+          ['Generated', Utils.fmtDateTime(d.generatedAt)],
+          [],
+          ['Metric', 'Value'],
+          ['Total registered users', d.users.total],
+          ['Active users', d.users.active],
+          ['Blocked users', d.users.blocked],
+          ['New users today', d.users.newToday],
+          ['New users this month', d.users.newThisMonth],
+          ['New users in selected range', d.users.newInRange],
+          ['Total quizzes', d.quizzes.total],
+          ['Published quizzes', d.quizzes.published],
+          ['Draft quizzes', d.quizzes.draft],
+          ['Total quiz attempts', d.attempts.total],
+          ['Total quiz completions', d.attempts.completions],
+          ['Total quiz views', d.views.total],
+          ['Total wallet coins', d.wallet.totalCoins],
+          ['Wallet deposit balance', d.wallet.deposit],
+          ['Wallet winning balance', d.wallet.winning],
+          ['Wallet bonus balance', d.wallet.bonus],
+          ['Total referrals', d.referrals.available ? d.referrals.total : 'node missing'],
+          ['Pending payment requests', d.payments.pending],
+          ['Pending advertiser campaigns', d.campaigns.pending],
+          ['Active advertisements', d.campaigns.active],
+          [],
+          ['Day', 'New users', 'Quiz attempts', 'Quiz completions', 'Coins credited', 'Coins debited']
+        ];
+
+        d.days.forEach(function (day, i) {
+          rows.push([
+            day,
+            d.users.registrationSeries[i],
+            d.attempts.attemptSeries[i],
+            d.attempts.completionSeries[i],
+            d.transactions.creditSeries[i],
+            d.transactions.debitSeries[i]
+          ]);
+        });
+
+        Utils.downloadCSV('gkgs-dashboard-' + Utils.dayKey(Date.now()) + '.csv', rows);
+        Notify.success('Dashboard snapshot exported as CSV');
+      }
+    })();
+  </script>
+</body>
+</html>

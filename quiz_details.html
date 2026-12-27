@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Quiz Details · Global GK GS Super Admin</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="auth-checking">
+
+  <div class="auth-gate">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Verifying Super Admin access…</p>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="page">
+        <section class="page-head">
+          <div>
+            <h2 class="page-title" id="detailTitle">Quiz Details</h2>
+            <p class="page-subtitle" id="detailSubtitle">nodes/quiz_catalog</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-outline" href="quizzes.html">All quizzes</a>
+            <a class="btn btn-primary" id="editLink" href="quiz_builder.html">Edit quiz</a>
+            <button type="button" class="btn btn-outline" id="togglePublishBtn">Publish</button>
+            <button type="button" class="btn btn-danger" id="deleteBtn">Delete quiz</button>
+          </div>
+        </section>
+
+        <div id="dataWarning" class="alert alert-warning" hidden></div>
+        <div id="fatalBox"></div>
+
+        <div id="detailBody" hidden>
+          <section class="card">
+            <h3 class="section-title">Quiz card (quiz_catalog)</h3>
+            <dl class="info-grid" id="infoGrid"></dl>
+          </section>
+
+          <section>
+            <h3 class="section-title">Statistics (quiz_stats)</h3>
+            <div class="stat-row" id="statRow"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><h4>Questions</h4><span class="card-note" id="qCount"></span></div>
+            <div id="questionList"></div>
+            <div id="questionEmpty"></div>
+          </section>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/utilities.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/auth-guard.js"></script>
+  <script src="assets/js/admin-layout.js"></script>
+  <script src="assets/js/database-service.js"></script>
+  <script src="assets/js/admin-ui.js"></script>
+  <script src="assets/js/users-service.js"></script>
+  <script src="assets/js/admin-data.js"></script>
+  <script src="assets/js/list-view.js"></script>
+  <script src="assets/js/page-quiz-details.js"></script>
+</body>
+</html>

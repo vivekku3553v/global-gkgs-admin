@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>App Content · Global GK GS Super Admin</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="auth-checking">
+
+  <div class="auth-gate">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Verifying Super Admin access…</p>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="page">
+        <section class="page-head">
+          <div>
+            <h2 class="page-title">App Content</h2>
+            <p class="page-subtitle">Daily quiz pointer, exam categories, help &amp; support and content reports</p>
+          </div>
+          <div class="page-actions">
+
+            <button type="button" class="btn btn-outline" id="refreshBtn">Refresh</button>
+          </div>
+        </section>
+
+        <div id="dataWarning" class="alert alert-warning" hidden></div>
+        <section class="tabs" id="contentTabs">
+          <button type="button" class="tab-btn active" data-tab="daily">Daily quiz</button>
+          <button type="button" class="tab-btn" data-tab="exam">Exam categories</button>
+          <button type="button" class="tab-btn" data-tab="feedback">Help &amp; support</button>
+          <button type="button" class="tab-btn" data-tab="reports">Content reports</button>
+        </section>
+
+        <section class="card" data-panel="daily">
+          <div class="card-head"><h4>Daily quiz pointer</h4>
+            <button type="button" class="btn btn-primary btn-sm" id="addDailyBtn">Add daily quiz</button></div>
+          <div class="table-wrap"><table class="table">
+            <thead id="thead"></thead><tbody id="tbody"></tbody>
+          </table></div>
+          <div id="empty"></div><div class="pagination" id="pager"></div>
+        </section>
+
+        <section class="card" data-panel="exam" hidden>
+          <div class="card-head"><h4>Exam categories</h4><span class="card-note" id="examCount"></span></div>
+          <div class="table-wrap"><table class="table">
+            <thead id="thead2"></thead><tbody id="tbody2"></tbody>
+          </table></div>
+          <div id="empty2"></div><div class="pagination" id="pager2"></div>
+        </section>
+
+        <section class="card" data-panel="feedback" hidden>
+          <div class="card-head"><h4>Help &amp; support messages</h4><span class="card-note" id="feedbackCount"></span></div>
+          <div class="table-wrap"><table class="table">
+            <thead id="thead3"></thead><tbody id="tbody3"></tbody>
+          </table></div>
+          <div id="empty3"></div><div class="pagination" id="pager3"></div>
+        </section>
+
+        <section class="card" data-panel="reports" hidden>
+          <div class="card-head"><h4>Content reports from users</h4><span class="card-note" id="reportCount"></span></div>
+          <div class="table-wrap"><table class="table">
+            <thead id="thead4"></thead><tbody id="tbody4"></tbody>
+          </table></div>
+          <div id="empty4"></div><div class="pagination" id="pager4"></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/utilities.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/auth-guard.js"></script>
+  <script src="assets/js/admin-layout.js"></script>
+  <script src="assets/js/database-service.js"></script>
+  <script src="assets/js/admin-ui.js"></script>
+  <script src="assets/js/users-service.js"></script>
+  <script src="assets/js/admin-data.js"></script>
+  <script src="assets/js/list-view.js"></script>
+  <script src="assets/js/page-content.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Notifications · Global GK GS Super Admin</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="auth-checking">
+
+  <div class="auth-gate">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Verifying Super Admin access…</p>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="page">
+        <section class="page-head">
+          <div>
+            <h2 class="page-title">Notifications</h2>
+            <p class="page-subtitle">In-app notifications in <code>nodes/notifications</code> · FCM push needs the backend function</p>
+          </div>
+          <div class="page-actions">
+
+            <button type="button" class="btn btn-outline" id="refreshBtn">Refresh</button>
+          </div>
+        </section>
+
+        <div id="dataWarning" class="alert alert-warning" hidden></div>
+        <section class="card">
+          <div class="card-head"><h4>Send a notification</h4><span class="card-note">writes one record per user</span></div>
+          <form id="notifyForm">
+            <div class="inline-form">
+              <div class="field" id="nTitleField"><label for="nTitle">Title *</label>
+                <input class="input" id="nTitle" maxlength="80" autocomplete="off">
+                <p class="field-error" id="nTitleError"></p></div>
+              <div class="field"><label for="nType">Type</label>
+                <select class="select" id="nType">
+                  <option value="general">General</option><option value="quiz">Quiz</option>
+                  <option value="reward">Reward</option><option value="announcement">Announcement</option>
+                </select></div>
+              <div class="field"><label for="nAudience">Audience</label>
+                <select class="select" id="nAudience">
+                  <option value="all">All users</option>
+                  <option value="selected">Selected users (UIDs)</option>
+                  <option value="state">Users in a state</option>
+                </select></div>
+              <div class="field" id="nUidsField" hidden><label for="nUids">UIDs (comma separated)</label>
+                <input class="input" id="nUids" autocomplete="off" placeholder="uid1, uid2"></div>
+              <div class="field" id="nStateField" hidden><label for="nState">State</label>
+                <select class="select" id="nState"><option value="">Select state</option></select></div>
+            </div>
+            <div class="field" style="margin-top:12px" id="nMessageField">
+              <label for="nMessage">Message *</label>
+              <textarea class="input textarea" id="nMessage" rows="3" maxlength="400"></textarea>
+              <p class="field-error" id="nMessageError"></p>
+            </div>
+            <label class="check-row" style="margin-top:12px">
+              <input type="checkbox" id="nPush"> <span>Also send FCM push (uses the <span class="code-inline">sendNotification</span> function)</span>
+            </label>
+            <div class="filter-actions" style="margin-top:12px">
+              <button type="submit" class="btn btn-primary" id="sendBtn">Send notification</button>
+              <span class="filter-count" id="audienceCount"></span>
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h4>Notification history</h4><span class="card-note" id="historyCount"></span></div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead id="thead"></thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+          <div id="empty"></div>
+          <div class="pagination" id="pager"></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-functions-compat.js"></script>
+
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/utilities.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/auth-guard.js"></script>
+  <script src="assets/js/admin-layout.js"></script>
+  <script src="assets/js/database-service.js"></script>
+  <script src="assets/js/admin-ui.js"></script>
+  <script src="assets/js/users-service.js"></script>
+  <script src="assets/js/admin-data.js"></script>
+  <script src="assets/js/list-view.js"></script>
+  <script src="assets/js/functions-client.js"></script>
+  <script src="assets/js/page-notifications.js"></script>
+</body>
+</html>

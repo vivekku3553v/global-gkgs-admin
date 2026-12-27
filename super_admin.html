@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Super Admin Login · Global GK GS</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="auth-page">
+
+  <main class="auth-wrap">
+    <section class="auth-card" aria-labelledby="loginTitle">
+
+      <div class="auth-brand">
+        <div class="brand-mark">GK</div>
+        <div>
+          <h1>Global GK GS</h1>
+          <p>Super Admin Panel</p>
+        </div>
+      </div>
+
+      <h2 class="auth-title" id="loginTitle">Sign in</h2>
+      <p class="auth-desc">Only accounts listed as active Super Admins in <code>nodes/admins/{uid}</code> can open the panel.</p>
+
+      <div id="configWarning" class="alert alert-warning" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+        <span id="configWarningText"></span>
+      </div>
+
+      <div id="sessionNote" class="auth-note" hidden></div>
+
+      <form id="loginForm" novalidate autocomplete="on">
+
+        <div class="field" id="emailField">
+          <label for="email">Email</label>
+          <input class="input" id="email" name="email" type="email" inputmode="email"
+                 autocomplete="username" placeholder="admin@example.com" required>
+          <p class="field-error" id="emailError" role="alert"></p>
+        </div>
+
+        <div class="field" id="passwordField">
+          <label for="password">Password</label>
+          <div class="input-with-btn">
+            <input class="input" id="password" name="password" type="password"
+                   autocomplete="current-password" placeholder="Your password" required>
+            <button type="button" class="btn btn-outline" id="togglePassword" aria-label="Show password">Show</button>
+          </div>
+          <p class="field-error" id="passwordError" role="alert"></p>
+        </div>
+
+        <div id="loginError" class="alert alert-error" role="alert" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+          <span id="loginErrorText"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Sign in</button>
+      </form>
+
+      <p class="auth-foot" id="buildStamp">Global GK GS Super Admin · v1.0.0 · 2026-12-27</p>
+
+    </section>
+  </main>
+
+  <!-- Firebase Compat SDK 10.14.1 -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/utilities.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/database-service.js"></script>
+  <script src="assets/js/login.js"></script>
+</body>
+</html>

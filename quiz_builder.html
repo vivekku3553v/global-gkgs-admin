@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Quiz Builder · Global GK GS Super Admin</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="auth-checking">
+
+  <div class="auth-gate">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Verifying Super Admin access…</p>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="page">
+        <section class="page-head">
+          <div>
+            <h2 class="page-title" id="builderTitle">Create Quiz</h2>
+            <p class="page-subtitle" id="builderSubtitle">New quiz in <code>nodes/quiz_catalog</code> and <code>nodes/quiz_details</code></p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-outline" href="quizzes.html">All quizzes</a>
+          </div>
+        </section>
+
+        <div id="fatalBox"></div>
+        <div id="dataWarning" class="alert alert-warning" hidden></div>
+
+        <div id="builderBody">
+          <form id="quizForm" novalidate>
+            <section class="card">
+              <h3 class="section-title">Quiz details (quiz_catalog)</h3>
+              <div class="inline-form">
+                <div class="field" id="fTitleField"><label for="fTitle">Title *</label>
+                  <input class="input" id="fTitle" maxlength="120" autocomplete="off">
+                  <p class="field-error" id="fTitleError"></p></div>
+                <div class="field"><label for="fQuizId">Quiz ID</label>
+                  <input class="input" id="fQuizId" autocomplete="off" placeholder="auto-generated"></div>
+                <div class="field"><label for="fType">Quiz type</label>
+                  <select class="select" id="fType">
+                    <option value="subject">Subject</option><option value="chapter">Chapter</option>
+                    <option value="mock">Mock</option><option value="ncert">NCERT</option>
+                    <option value="current_affairs">Current Affairs</option><option value="pyq">PYQ</option>
+                    <option value="other">Other</option>
+                  </select></div>
+                <div class="field"><label for="fExam">Exam category</label>
+                  <select class="select" id="fExam"><option value="">Select exam</option></select></div>
+                <div class="field"><label for="fSubject">Subject</label>
+                  <select class="select" id="fSubject"><option value="">Select subject</option></select></div>
+                <div class="field"><label for="fChapter">Chapter</label>
+                  <select class="select" id="fChapter"><option value="">No chapter</option></select></div>
+                <div class="field"><label for="fDifficulty">Difficulty</label>
+                  <select class="select" id="fDifficulty">
+                    <option value="easy">Easy</option><option value="medium">Medium</option>
+                    <option value="hard">Hard</option>
+                  </select></div>
+                <div class="field"><label for="fLanguage">Language</label>
+                  <select class="select" id="fLanguage">
+                    <option value="Hindi">Hindi</option><option value="English">English</option>
+                    <option value="Both">Both</option>
+                  </select></div>
+                <div class="field"><label for="fDuration">Duration (minutes)</label>
+                  <input class="input" id="fDuration" type="number" min="1" max="300" value="15"></div>
+                <div class="field"><label for="fPmq">Marks per question</label>
+                  <input class="input" id="fPmq" type="number" min="0" step="0.25" value="2"></div>
+                <div class="field"><label for="fNegMarks">Negative marks</label>
+                  <input class="input" id="fNegMarks" type="number" min="0" step="0.05" value="0.25"></div>
+                <div class="field"><label for="fStatus">Status</label>
+                  <select class="select" id="fStatus">
+                    <option value="draft">Draft</option><option value="approved">Approved</option>
+                  </select></div>
+                <div class="field"><label for="fPrice">Price (coins, if paid)</label>
+                  <input class="input" id="fPrice" type="number" min="0" step="1" value="0"></div>
+                <div class="field"><label for="fOrder">Display order</label>
+                  <input class="input" id="fOrder" type="number" min="0" step="1" value="1"></div>
+                <div class="field"><label for="fTopic">Topic (optional)</label>
+                  <input class="input" id="fTopic" maxlength="120" autocomplete="off"></div>
+                <div class="field"><label for="fThumbnail">Thumbnail URL (optional)</label>
+                  <input class="input" id="fThumbnail" type="url" maxlength="300" autocomplete="off"></div>
+                <div class="field"><label class="check-row"><input type="checkbox" id="fActive" checked> <span>Active</span></label></div>
+                <div class="field"><label class="check-row"><input type="checkbox" id="fNegative" checked> <span>Negative marking</span></label></div>
+                <div class="field"><label class="check-row"><input type="checkbox" id="fPaid"> <span>Paid quiz</span></label></div>
+              </div>
+            </section>
+
+            <section class="card">
+              <h3 class="section-title">Instructions (quiz_details)</h3>
+              <div class="field">
+                <label for="fDescription">Description shown on the pre-start screen</label>
+                <textarea class="input textarea" id="fDescription" rows="3" maxlength="600"></textarea>
+              </div>
+            </section>
+
+            <div class="filter-actions">
+              <button type="submit" class="btn btn-primary" id="saveQuizBtn">Save quiz</button>
+              <a class="btn btn-outline" href="quizzes.html">Cancel</a>
+              <span class="filter-count" id="saveNote"></span>
+            </div>
+          </form>
+
+          <section class="card" id="questionsCard">
+            <div class="card-head">
+              <h4>Questions</h4>
+              <span class="card-note" id="questionCount">0 questions</span>
+            </div>
+            <div class="filter-actions">
+              <button type="button" class="btn btn-primary" id="addQuestionBtn">Add question</button>
+              <span class="note-line" id="questionHint">Save the quiz once before adding questions.</span>
+            </div>
+            <div id="questionsList"></div>
+            <div id="questionsEmpty"></div>
+          </section>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/utilities.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/auth-guard.js"></script>
+  <script src="assets/js/admin-layout.js"></script>
+  <script src="assets/js/database-service.js"></script>
+  <script src="assets/js/admin-ui.js"></script>
+  <script src="assets/js/users-service.js"></script>
+  <script src="assets/js/admin-data.js"></script>
+  <script src="assets/js/list-view.js"></script>
+  <script src="assets/js/page-quiz-builder.js"></script>
+</body>
+</html>

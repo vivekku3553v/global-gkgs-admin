@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>User Profile · Global GK GS Super Admin</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="auth-checking">
+
+  <div class="auth-gate">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Verifying Super Admin access…</p>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="page">
+
+        <section class="page-head">
+          <div>
+            <h2 class="page-title">User Profile</h2>
+            <p class="page-subtitle" id="profileSubtitle">nodes/users/{uid}</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-outline" href="all_users.html">All users</a>
+            <button type="button" class="btn btn-outline" id="refreshBtn">Refresh</button>
+          </div>
+        </section>
+
+        <div id="dataWarning" class="alert alert-warning" hidden></div>
+        <div id="fatalBox"></div>
+
+        <div id="profileBody" hidden>
+
+          <section class="card">
+            <div class="profile-head">
+              <div class="profile-avatar" id="profileAvatar">?</div>
+              <div class="profile-meta">
+                <div class="profile-name" id="profileName">Loading…</div>
+                <div class="profile-sub" id="profileHandle"></div>
+                <div class="badge-row" id="profileBadges"></div>
+              </div>
+              <div class="profile-actions">
+                <a class="btn btn-primary" id="editLink" href="#">Edit profile</a>
+                <button type="button" class="btn btn-outline" id="blockBtn">Block user</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <h3 class="section-title">Personal information</h3>
+            <dl class="info-grid" id="infoGrid"></dl>
+          </section>
+
+          <section>
+            <h3 class="section-title">Performance overview</h3>
+            <div class="stat-row" id="statRow"></div>
+          </section>
+
+          <section class="card anchor-target" id="wallet">
+            <div class="card-head"><h4>Wallet overview</h4><span class="card-note" id="walletNote"></span></div>
+            <div class="wallet-split" id="walletSplit"></div>
+            <p class="note-line" id="walletRule"></p>
+          </section>
+
+          <section class="card anchor-target" id="quiz-history">
+            <div class="card-head"><h4>Quiz history</h4><span class="card-note" id="quizNote"></span></div>
+            <div class="chart-box" id="accuracyChart"></div>
+            <div class="table-wrap" id="quizTableWrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Quiz</th>
+                    <th>Date</th>
+                    <th>Attempted</th>
+                    <th>Correct</th>
+                    <th>Accuracy</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="quizBody"></tbody>
+              </table>
+            </div>
+            <div id="quizEmpty"></div>
+          </section>
+
+          <section class="card anchor-target" id="transactions">
+            <div class="card-head"><h4>Transaction history</h4><span class="card-note" id="txNote"></span></div>
+            <div class="table-wrap" id="txTableWrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Source</th>
+                    <th>Description</th>
+                    <th>Balance after</th>
+                  </tr>
+                </thead>
+                <tbody id="txBody"></tbody>
+              </table>
+            </div>
+            <div id="txEmpty"></div>
+          </section>
+
+          <section class="card anchor-target" id="referrals">
+            <div class="card-head"><h4>Referral history</h4><span class="card-note" id="refNote"></span></div>
+            <div id="refBody"></div>
+          </section>
+
+          <section class="card" id="moderation">
+            <div class="card-head"><h4>Moderation history</h4><span class="card-note">nodes/user_moderation/{uid}</span></div>
+            <div id="moderationBody"></div>
+          </section>
+
+          <section class="card" id="logins">
+            <div class="card-head"><h4>Login history</h4><span class="card-note">nodes/user_logins/{uid}</span></div>
+            <div id="loginBody"></div>
+          </section>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/utilities.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/auth-guard.js"></script>
+  <script src="assets/js/admin-layout.js"></script>
+  <script src="assets/js/database-service.js"></script>
+  <script src="assets/js/users-service.js"></script>
+  <script src="assets/js/user-moderation.js"></script>
+  <script src="assets/js/page-user-profile.js"></script>
+</body>
+</html>

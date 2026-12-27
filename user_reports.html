@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>User Reports · Global GK GS Super Admin</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="auth-checking">
+
+  <div class="auth-gate">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Verifying Super Admin access…</p>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="page">
+
+        <section class="page-head">
+          <div>
+            <h2 class="page-title">User Reports</h2>
+            <p class="page-subtitle">User analytics from <code>nodes/users</code>, <code>user_info</code>, <code>quiz_attempts</code> and <code>wallet_summary</code></p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-outline" id="refreshBtn">Refresh</button>
+            <button type="button" class="btn btn-outline" id="exportBtn">Export CSV</button>
+          </div>
+        </section>
+
+        <div id="dataWarning" class="alert alert-warning" hidden></div>
+
+        <section aria-labelledby="secUsersKpi">
+          <h3 class="section-title" id="secUsersKpi">Users</h3>
+          <div class="stat-row" id="kpiRow"></div>
+        </section>
+
+        <section aria-labelledby="secCharts">
+          <h3 class="section-title" id="secCharts">Breakdowns</h3>
+          <div class="chart-grid">
+            <article class="card">
+              <div class="card-head"><h4>New registrations</h4><span class="card-note" id="noteRegistrations">last 30 days</span></div>
+              <div class="chart-box" id="chartRegistrations"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head"><h4>Users by state</h4><span class="card-note">top 8</span></div>
+              <div class="chart-box" id="chartStates"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head"><h4>Users by gender</h4><span class="card-note">all users</span></div>
+              <div class="chart-box" id="chartGender"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head"><h4>Users by role</h4><span class="card-note">all users</span></div>
+              <div class="chart-box" id="chartRole"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head"><h4>Exam categories chosen</h4><span class="card-note">nodes/user_info.exam_id</span></div>
+              <div class="chart-box" id="chartExam"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head"><h4>Most active users</h4><span class="card-note">by quiz attempts</span></div>
+              <div class="chart-box" id="chartAttempts"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head"><h4>Highest wallet balances</h4><span class="card-note">nodes/wallet_summary</span></div>
+              <div class="chart-box" id="chartWallet"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head"><h4>Referrals</h4><span class="card-note">nodes/referral_list</span></div>
+              <div class="chart-box" id="chartReferrals"></div>
+            </article>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/utilities.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/auth-guard.js"></script>
+  <script src="assets/js/admin-layout.js"></script>
+  <script src="assets/js/database-service.js"></script>
+  <script src="assets/js/users-service.js"></script>
+  <script src="assets/js/page-user-reports.js"></script>
+</body>
+</html>

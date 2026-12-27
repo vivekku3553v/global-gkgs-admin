@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Chapters · Global GK GS Super Admin</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="auth-checking">
+
+  <div class="auth-gate">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Verifying Super Admin access…</p>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="page">
+        <section class="page-head">
+          <div>
+            <h2 class="page-title">Chapters</h2>
+            <p class="page-subtitle">Chapters in <code>nodes/chapters</code> · <span id="itemCount">—</span></p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-primary" id="addBtn">Add chapter</button>
+            <button type="button" class="btn btn-outline" id="refreshBtn">Refresh</button>
+          </div>
+        </section>
+
+        <div id="dataWarning" class="alert alert-warning" hidden></div>
+        <section class="card" aria-label="Filters">
+          <div class="filter-grid">
+            <label class="field"><span>Search</span>
+              <input class="input" id="fSearch" type="search" placeholder="Chapter name or ID" autocomplete="off">
+            </label>
+            <label class="field"><span>Subject</span><select class="select" id="fSubject"><option value="">All subjects</option></select></label>
+          </div>
+          <div class="filter-actions">
+            <button type="button" class="btn btn-primary" id="applyBtn">Apply filters</button>
+            <button type="button" class="btn btn-outline" id="resetBtn">Reset filters</button>
+            <span class="filter-count" id="resultCount"></span>
+          </div>
+
+        </section>
+        <section class="card">
+          <div class="table-wrap">
+            <table class="table">
+              <thead id="thead"></thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+          <div id="empty"></div>
+          <div class="pagination" id="pager"></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/utilities.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/auth-guard.js"></script>
+  <script src="assets/js/admin-layout.js"></script>
+  <script src="assets/js/database-service.js"></script>
+  <script src="assets/js/admin-ui.js"></script>
+  <script src="assets/js/users-service.js"></script>
+  <script src="assets/js/admin-data.js"></script>
+  <script src="assets/js/list-view.js"></script>
+  <script src="assets/js/page-chapters.js"></script>
+</body>
+</html>

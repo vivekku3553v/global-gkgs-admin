@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Referrals · Global GK GS Super Admin</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="auth-checking">
+
+  <div class="auth-gate">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Verifying Super Admin access…</p>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="page">
+        <section class="page-head">
+          <div>
+            <h2 class="page-title">Referrals</h2>
+            <p class="page-subtitle">Referral network in <code>nodes/referral_list/{referrerUid}/{newUid}</code></p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-outline" id="exportBtn">Export CSV</button>
+            <button type="button" class="btn btn-outline" id="refreshBtn">Refresh</button>
+          </div>
+        </section>
+
+        <div id="dataWarning" class="alert alert-warning" hidden></div>
+        <section>
+          <h3 class="section-title">Totals</h3>
+          <div class="stat-row" id="kpiRow"></div>
+        </section>
+
+        <section class="chart-grid">
+          <article class="card">
+            <div class="card-head"><h4>Top referrers</h4><span class="card-note">by referred users</span></div>
+            <div class="chart-box" id="chartReferrers"></div>
+          </article>
+          <article class="card">
+            <div class="card-head"><h4>Referral bonus ledger</h4><span class="card-note">coin_transactions · referral_reward</span></div>
+            <div class="chart-box" id="chartBonus"></div>
+          </article>
+        </section>
+        <section class="card" aria-label="Filters">
+          <div class="filter-grid">
+            <label class="field"><span>Search</span>
+              <input class="input" id="fSearch" type="search" placeholder="Referrer name, username or UID" autocomplete="off">
+            </label>
+          </div>
+          <div class="filter-actions">
+            <button type="button" class="btn btn-primary" id="applyBtn">Apply filters</button>
+            <button type="button" class="btn btn-outline" id="resetBtn">Reset filters</button>
+            <span class="filter-count" id="resultCount"></span>
+          </div>
+
+        </section>
+        <section class="card">
+          <div class="table-wrap">
+            <table class="table">
+              <thead id="thead"></thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+          <div id="empty"></div>
+          <div class="pagination" id="pager"></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/utilities.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/auth-guard.js"></script>
+  <script src="assets/js/admin-layout.js"></script>
+  <script src="assets/js/database-service.js"></script>
+  <script src="assets/js/admin-ui.js"></script>
+  <script src="assets/js/users-service.js"></script>
+  <script src="assets/js/admin-data.js"></script>
+  <script src="assets/js/list-view.js"></script>
+  <script src="assets/js/page-referrals.js"></script>
+</body>
+</html>

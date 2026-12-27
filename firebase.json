@@ -1,0 +1,24 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "backend/**",
+      "README.md",
+      "DEPLOY.md"
+    ],
+    "rewrites": []
+  },
+  "functions": [
+    {
+      "source": "backend/functions",
+      "codebase": "default",
+      "runtime": "nodejs20"
+    }
+  ],
+  "database": {
+    "rules": "backend/database.rules.json"
+  }
+}

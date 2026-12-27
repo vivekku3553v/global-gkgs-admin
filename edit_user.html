@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Edit User · Global GK GS Super Admin</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="auth-checking">
+
+  <div class="auth-gate">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Verifying Super Admin access…</p>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="page">
+
+        <section class="page-head">
+          <div>
+            <h2 class="page-title">Edit User</h2>
+            <p class="page-subtitle" id="editSubtitle">nodes/users/{uid}</p>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-outline" id="backLink" href="all_users.html">Back to profile</a>
+          </div>
+        </section>
+
+        <div id="fatalBox"></div>
+
+        <form id="editForm" novalidate hidden>
+          <section class="card">
+            <h3 class="section-title">Identity (read only)</h3>
+            <dl class="info-grid" id="identityGrid"></dl>
+            <p class="note-line">UID never changes. Email is managed by Firebase Authentication — changing it needs the account-recovery flow, not this form.</p>
+          </section>
+
+          <section class="card">
+            <h3 class="section-title">Profile fields</h3>
+            <div class="filter-grid">
+              <div class="field" id="fNameField">
+                <label for="fName">Full name</label>
+                <input class="input" id="fName" type="text" maxlength="60" autocomplete="off">
+                <p class="field-error" id="fNameError" role="alert"></p>
+              </div>
+              <div class="field" id="fUsernameField">
+                <label for="fUsername">Username</label>
+                <input class="input" id="fUsername" type="text" maxlength="30" autocomplete="off">
+                <p class="field-error" id="fUsernameError" role="alert"></p>
+              </div>
+              <div class="field" id="fPhoneField">
+                <label for="fPhone">Phone</label>
+                <input class="input" id="fPhone" type="tel" inputmode="numeric" maxlength="15" autocomplete="off">
+                <p class="field-error" id="fPhoneError" role="alert"></p>
+              </div>
+              <div class="field" id="fGenderField">
+                <label for="fGender">Gender</label>
+                <select class="select" id="fGender">
+                  <option value="">Not set</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+                <p class="field-error" id="fGenderError" role="alert"></p>
+              </div>
+              <div class="field" id="fStateField">
+                <label for="fState">State</label>
+                <input class="input" id="fState" type="text" maxlength="60" autocomplete="off">
+                <p class="field-error" id="fStateError" role="alert"></p>
+              </div>
+              <div class="field" id="fDistrictField">
+                <label for="fDistrict">District</label>
+                <input class="input" id="fDistrict" type="text" maxlength="60" autocomplete="off">
+                <p class="field-error" id="fDistrictError" role="alert"></p>
+              </div>
+              <div class="field" id="fLanguageField">
+                <label for="fLanguage">Language</label>
+                <input class="input" id="fLanguage" type="text" maxlength="30" autocomplete="off" placeholder="e.g. Hindi">
+                <p class="field-error" id="fLanguageError" role="alert"></p>
+              </div>
+              <div class="field" id="fImageField">
+                <label for="fImage">Profile image URL</label>
+                <input class="input" id="fImage" type="url" maxlength="300" autocomplete="off" placeholder="https://…">
+                <p class="field-error" id="fImageError" role="alert"></p>
+              </div>
+            </div>
+          </section>
+
+          <div class="alert alert-info" id="formAlert" hidden><span></span></div>
+
+          <div class="filter-actions">
+            <button type="submit" class="btn btn-primary" id="saveBtn">Save changes</button>
+            <a class="btn btn-outline" id="cancelLink" href="#">Cancel</a>
+            <span class="filter-count" id="changeCount"></span>
+          </div>
+        </form>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/utilities.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/auth-guard.js"></script>
+  <script src="assets/js/admin-layout.js"></script>
+  <script src="assets/js/database-service.js"></script>
+  <script src="assets/js/users-service.js"></script>
+  <script src="assets/js/page-edit-user.js"></script>
+</body>
+</html>

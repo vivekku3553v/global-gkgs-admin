@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Blocked Users · Global GK GS Super Admin</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="auth-checking">
+
+  <div class="auth-gate">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Verifying Super Admin access…</p>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="page">
+
+        <section class="page-head">
+          <div>
+            <h2 class="page-title">Blocked Users</h2>
+            <p class="page-subtitle">Accounts with <code>account_status = blocked</code> · <span id="userCount">—</span></p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-outline" id="refreshBtn">Refresh</button>
+            <button type="button" class="btn btn-outline" id="exportBtn">Export CSV</button>
+          </div>
+        </section>
+
+        <div id="dataWarning" class="alert alert-warning" hidden></div>
+
+        <section class="card" aria-label="Filters">
+          <div class="filter-grid">
+            <label class="field">
+              <span>Search</span>
+              <input class="input" id="fSearch" type="search" placeholder="Name, username, email, phone, UID" autocomplete="off">
+            </label>
+            <label class="field">
+              <span>State</span>
+              <select class="select" id="fState"><option value="">All states</option></select>
+            </label>
+            <label class="field">
+              <span>Gender</span>
+              <select class="select" id="fGender">
+                <option value="">All</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Account status</span>
+              <select class="select" id="fStatus">
+                <option value="">All</option>
+                <option value="active">Active</option>
+                <option value="blocked">Blocked</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Role</span>
+              <select class="select" id="fRole"><option value="">All roles</option></select>
+            </label>
+            <label class="field">
+              <span>Registered from</span>
+              <input class="input" id="fFrom" type="date">
+            </label>
+            <label class="field">
+              <span>Registered to</span>
+              <input class="input" id="fTo" type="date">
+            </label>
+          </div>
+          <div class="filter-actions">
+            <button type="button" class="btn btn-primary" id="applyBtn">Apply filters</button>
+            <button type="button" class="btn btn-outline" id="resetBtn">Reset filters</button>
+            <span class="filter-count" id="resultCount"></span>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Users">
+          <div class="table-wrap">
+            <table class="table users-table">
+              <thead>
+                <tr>
+                  <th>Profile</th>
+                  <th class="sortable" data-sort="name">Name<span class="sort-arrow"></span></th>
+                  <th class="sortable" data-sort="username">Username<span class="sort-arrow"></span></th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th class="sortable" data-sort="state">State<span class="sort-arrow"></span></th>
+                  <th>Gender</th>
+                  <th>UID</th>
+                  <th class="sortable" data-sort="create_at">Registered<span class="sort-arrow"></span></th>
+                  <th class="sortable" data-sort="status">Status<span class="sort-arrow"></span></th>
+                  <th>Role</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="usersBody"></tbody>
+            </table>
+          </div>
+          <div id="tableState"></div>
+          <div class="pagination" id="pagination"></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/utilities.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/auth-guard.js"></script>
+  <script src="assets/js/admin-layout.js"></script>
+  <script src="assets/js/database-service.js"></script>
+  <script src="assets/js/users-service.js"></script>
+  <script src="assets/js/user-moderation.js"></script>
+  <script>window.GKGSUsersPageMode = 'blocked';</script>
+  <script src="assets/js/page-users.js"></script>
+</body>
+</html>

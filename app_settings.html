@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>App Settings · Global GK GS Super Admin</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="auth-checking">
+
+  <div class="auth-gate">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Verifying Super Admin access…</p>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="page">
+        <section class="page-head">
+          <div>
+            <h2 class="page-title">App Settings</h2>
+            <p class="page-subtitle">Remote configuration in <code>nodes/app_config</code>, <code>maintenance</code> and <code>app_versions</code></p>
+          </div>
+          <div class="page-actions">
+
+            <button type="button" class="btn btn-outline" id="refreshBtn">Refresh</button>
+          </div>
+        </section>
+
+        <div id="dataWarning" class="alert alert-warning" hidden></div>
+        <section class="card">
+          <div class="card-head"><h4>App</h4><span class="card-note">nodes/app_config/example</span></div>
+          <form id="appForm">
+            <div class="inline-form">
+              <div class="field"><label for="sAppName">App name</label><input class="input" id="sAppName" maxlength="60"></div>
+              <div class="field"><label for="sSubtitle">App subtitle</label><input class="input" id="sSubtitle" maxlength="60"></div>
+              <div class="field"><label for="sEmail">Support email</label><input class="input" id="sEmail" type="email" maxlength="80"></div>
+              <div class="field"><label for="sNotice">Notice text</label><input class="input" id="sNotice" maxlength="200"></div>
+            </div>
+            <div class="inline-form" style="margin-top:12px">
+              <label class="check-row"><input type="checkbox" id="sMaintenance"> <span>Maintenance mode</span></label>
+              <label class="check-row"><input type="checkbox" id="sQuizEnabled"> <span>Quiz enabled</span></label>
+              <label class="check-row"><input type="checkbox" id="sRegistration"> <span>Registration enabled</span></label>
+              <label class="check-row"><input type="checkbox" id="sAds"> <span>Ads enabled</span></label>
+              <label class="check-row"><input type="checkbox" id="sBanner"> <span>Show home banner</span></label>
+            </div>
+            <div class="filter-actions" style="margin-top:12px">
+              <button type="submit" class="btn btn-primary" id="saveAppBtn">Save app settings</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h4>Coin settings</h4><span class="card-note">nodes/app_config/coins_settings</span></div>
+          <form id="coinForm">
+            <div class="inline-form">
+              <div class="field"><label for="cCheckin">Daily check-in</label><input class="input" id="cCheckin" type="number" min="0" step="1"></div>
+              <div class="field"><label for="cDeposit">Deposit percent</label><input class="input" id="cDeposit" type="number" min="0" max="100" step="1"></div>
+              <div class="field"><label for="cRefNew">Referral — new user</label><input class="input" id="cRefNew" type="number" min="0" step="1"></div>
+              <div class="field"><label for="cRefOld">Referral — referrer</label><input class="input" id="cRefOld" type="number" min="0" step="1"></div>
+              <div class="field"><label for="cAdStart">Watch ad — start</label><input class="input" id="cAdStart" type="number" min="0" step="1"></div>
+              <div class="field"><label for="cAdEnd">Watch ad — end</label><input class="input" id="cAdEnd" type="number" min="0" step="1"></div>
+            </div>
+            <div class="filter-actions" style="margin-top:12px">
+              <button type="submit" class="btn btn-primary" id="saveCoinBtn">Save coin settings</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h4>Maintenance</h4><span class="card-note">nodes/maintenance/example</span></div>
+          <form id="maintenanceForm">
+            <div class="inline-form">
+              <div class="field"><label for="mEnabled">Maintenance enabled</label>
+                <select class="select" id="mEnabled"><option value="false">Off</option><option value="true">On</option></select></div>
+              <div class="field"><label for="mEstimate">Estimated time</label><input class="input" id="mEstimate" maxlength="60"></div>
+              <div class="field"><label for="mMessage">Message</label><input class="input" id="mMessage" maxlength="200"></div>
+            </div>
+            <div class="filter-actions" style="margin-top:12px">
+              <button type="submit" class="btn btn-primary" id="saveMaintenanceBtn">Save maintenance</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h4>App versions</h4><span class="card-note">nodes/app_versions/example</span></div>
+          <form id="versionForm">
+            <div class="inline-form">
+              <div class="field"><label for="vName">Version name</label><input class="input" id="vName" maxlength="20"></div>
+              <div class="field"><label for="vLatest">Latest version code</label><input class="input" id="vLatest" type="number" min="1" step="1"></div>
+              <div class="field"><label for="vMin">Minimum supported code</label><input class="input" id="vMin" type="number" min="1" step="1"></div>
+              <div class="field"><label for="vForce">Force update</label>
+                <select class="select" id="vForce"><option value="false">No</option><option value="true">Yes</option></select></div>
+              <div class="field"><label for="vMessage">Update message</label><input class="input" id="vMessage" maxlength="160"></div>
+              <div class="field"><label for="vUrl">Update URL</label><input class="input" id="vUrl" type="url" maxlength="300"></div>
+            </div>
+            <div class="filter-actions" style="margin-top:12px">
+              <button type="submit" class="btn btn-primary" id="saveVersionBtn">Save version settings</button>
+            </div>
+          </form>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/utilities.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/auth-guard.js"></script>
+  <script src="assets/js/admin-layout.js"></script>
+  <script src="assets/js/database-service.js"></script>
+  <script src="assets/js/admin-ui.js"></script>
+  <script src="assets/js/users-service.js"></script>
+  <script src="assets/js/admin-data.js"></script>
+  <script src="assets/js/list-view.js"></script>
+  <script src="assets/js/page-app-settings.js"></script>
+</body>
+</html>

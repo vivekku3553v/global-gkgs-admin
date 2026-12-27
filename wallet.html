@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Wallet Management · Global GK GS Super Admin</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body class="auth-checking">
+
+  <div class="auth-gate">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Verifying Super Admin access…</p>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="app-main">
+      <header class="topbar" id="topbar"></header>
+
+      <main class="page">
+        <section class="page-head">
+          <div>
+            <h2 class="page-title">Wallet Management</h2>
+            <p class="page-subtitle">Wallets in <code>nodes/wallet_summary</code> · spendable = deposit + winning</p>
+          </div>
+          <div class="page-actions">
+            <button type="button" class="btn btn-outline" id="exportBtn">Export CSV</button>
+            <button type="button" class="btn btn-outline" id="refreshBtn">Refresh</button>
+          </div>
+        </section>
+
+        <div id="dataWarning" class="alert alert-warning" hidden></div>
+        <section>
+          <h3 class="section-title">Totals</h3>
+          <div class="stat-row" id="kpiRow"></div>
+        </section>
+
+        <div class="notice-box">
+          <strong>Manual credit / debit runs on the server.</strong> Coin balances are never written from the browser
+          (see the note stored in <code>nodes/wallet_summary</code>). The ⋯ menu calls the
+          <span class="code-inline">adminAdjustWallet</span> Cloud Function — atomic, idempotent and audit-logged.
+          If the function is not deployed yet the dialog tells you so.
+        </div>
+        <section class="card" aria-label="Filters">
+          <div class="filter-grid">
+            <label class="field"><span>Search</span>
+              <input class="input" id="fSearch" type="search" placeholder="Name, username or UID" autocomplete="off">
+            </label>
+          </div>
+          <div class="filter-actions">
+            <button type="button" class="btn btn-primary" id="applyBtn">Apply filters</button>
+            <button type="button" class="btn btn-outline" id="resetBtn">Reset filters</button>
+            <span class="filter-count" id="resultCount"></span>
+          </div>
+
+        </section>
+        <section class="card">
+          <div class="table-wrap">
+            <table class="table">
+              <thead id="thead"></thead>
+              <tbody id="tbody"></tbody>
+            </table>
+          </div>
+          <div id="empty"></div>
+          <div class="pagination" id="pager"></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-functions-compat.js"></script>
+
+  <script src="assets/js/firebase-config.js"></script>
+  <script src="assets/js/utilities.js"></script>
+  <script src="assets/js/notifications.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/auth-guard.js"></script>
+  <script src="assets/js/admin-layout.js"></script>
+  <script src="assets/js/database-service.js"></script>
+  <script src="assets/js/admin-ui.js"></script>
+  <script src="assets/js/users-service.js"></script>
+  <script src="assets/js/admin-data.js"></script>
+  <script src="assets/js/list-view.js"></script>
+  <script src="assets/js/functions-client.js"></script>
+  <script src="assets/js/page-wallet.js"></script>
+</body>
+</html>
